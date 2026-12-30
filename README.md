@@ -50,13 +50,13 @@ npm run preview
 
 ### 🌐 Publicar en GitHub Pages
 
-El flujo `.github/workflows/deploy.yml` verifica el juego, genera `dist/` y
-lo publica automáticamente cuando se actualiza la rama `main`. Para
-habilitarlo:
+El flujo `.github/workflows/deploy.yml` verifica el juego, configura Pages,
+genera `dist/` y lo publica automáticamente cuando se actualiza la rama
+`main`. Para habilitarlo:
 
 1. Sube el proyecto a un repositorio de GitHub en la rama `main`.
-2. En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**.
-3. Consulta la URL publicada en **Actions**, en la ejecución del flujo.
+2. Espera a que termine el flujo en **Actions**.
+3. Consulta la URL publicada en el resumen de la ejecución.
 
 ---
 
