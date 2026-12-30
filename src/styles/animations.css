@@ -1,0 +1,250 @@
+/* ==========================================================================
+   CONCENTRACIÓN — Animaciones
+   Todas las animaciones usan propiedades optimizadas (transform, opacity).
+   ========================================================================== */
+
+/* Entrada de pantalla (solo opacidad para no crear contenedores de
+   posicionamiento que afecten a las capas fijas) */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Aparición escalonada de la pantalla de inicio */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.anim-rise {
+  animation: rise-in 0.75s var(--ease-out) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* Reparto de cartas al iniciar / reiniciar */
+@keyframes card-deal {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.card {
+  animation: card-deal 0.55s var(--ease-out) both;
+  animation-delay: var(--deal-delay, 0ms);
+}
+
+/* Balanceo estilo carta UNO: la carta gira sobre su eje con una inclinación
+   de 25° y se endereza al completar el giro (ver --flip-ms). */
+@keyframes uno-twist {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    transform: rotate(25deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+/* Énfasis de pareja acertada (mantiene el giro 3D) */
+@keyframes match-pop {
+  0% {
+    transform: rotateY(180deg) scale(1);
+  }
+  42% {
+    transform: rotateY(180deg) scale(1.07);
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+.card.is-matched .card__inner {
+  animation: match-pop 0.45s var(--ease-spring);
+}
+
+@keyframes match-collect {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.05) rotate(8deg);
+    visibility: hidden;
+  }
+}
+
+/* Sacudida de error */
+@keyframes shake-x {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.card.is-mismatch {
+  animation: shake-x 0.5s var(--ease-out);
+}
+
+/* Insignia de check */
+@keyframes check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Confeti */
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+    transform: translate3d(var(--confetti-drift, 0px), 108vh, 0)
+      rotate(720deg);
+  }
+}
+
+/* Respiración suave del punto de la marca */
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+}
+
+/* ==========================================================================
+   MOVIMIENTO REDUCIDO
+   Se respeta la preferencia del sistema y el interruptor de configuración
+   (data-motion="reduced" en <html>).
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card {
+    animation: none !important;
+  }
+
+  .card.is-matched {
+    visibility: hidden !important;
+  }
+
+  .anim-rise {
+    animation: none !important;
+  }
+
+  .confetti {
+    display: none !important;
+  }
+
+  .hero__shine {
+    display: none !important;
+  }
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+:root[data-motion='reduced'] .card,
+:root[data-motion='reduced'] .anim-rise {
+  animation: none !important;
+}
+
+:root[data-motion='reduced'] .card.is-matched {
+  visibility: hidden !important;
+}
+
+:root[data-motion='reduced'] .confetti {
+  display: none !important;
+}
+
+:root[data-motion='reduced'] .hero__shine {
+  display: none !important;
+}

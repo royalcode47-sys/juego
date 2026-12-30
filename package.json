@@ -1,0 +1,22 @@
+{
+  "name": "concentracion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CONCENTRACIÓN — Encuentra la pareja. Juego interactivo de memoria para actividades de integración de la Iglesia Adventista.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "vite-plugin-singlefile": "^2.1.0"
+  }
+}
